@@ -81,11 +81,7 @@ chosen by focused manual review.
 
 ### 20% — public evidence, never fabricated
 
-X engagement remains unclaimed until the user publishes the prepared posts. Community reuse now
-has one concrete external receipt: [`shreshth006/telegraph-factscore`](https://github.com/shreshth006/telegraph-factscore/commits/main/)
-contains nine downstream commits using the shared fact-aware kernel for IP-geolocation work. This
-is adoption of the code, not independent validation of this TAC artifact and not endorsement of
-every claim in the diverged fork. No stars, testimonials, or benchmark issues are claimed.
+X engagement remains unclaimed until the user publishes the prepared posts. No community reuse, testimonials, or benchmark issues are claimed.
 
 ## Frozen release identity
 
