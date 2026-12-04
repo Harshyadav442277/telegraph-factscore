@@ -7,12 +7,14 @@ network can rank a correct answer above a faulty one.
 
 ## The two submitted evaluators
 
-Node status read from `GET https://devnode.telegraphprotocol.com/api/wasm` on 2026-12-04.
+Node status read from `GET https://devnode.telegraphprotocol.com/api/wasm` on 2026-12-04 22:52 UTC. Both adapters were the
+canonical champion for their intent until 2026-12-04 20:17 UTC, when the node changed its foundation model and superseded every
+adapter built on the old one (96 registrations, 68 families, ours included). Neither has been re-evaluated on the new foundation.
 
 | Registration | Intent | Node status | Node eval score | File |
 |---|---|---|---:|---|
-| **315** | `TEXT_SUMMARIZATION` | active, canonical champion | 0.9565 (23 hidden pairs) | [`season2/minicheck/TEXT_SUMMARIZATION/v1/`](season2/minicheck/TEXT_SUMMARIZATION/v1/TEXT_SUMMARIZATION.safetensors) |
-| **348** | `FACT_CHECK` | active, canonical champion | 0.7667 (30 hidden pairs) | [`season2/minicheck/FACT_CHECK/v2b/`](season2/minicheck/FACT_CHECK/v2b/FACT_CHECK.safetensors) |
+| **315** | `TEXT_SUMMARIZATION` | was canonical champion until 2026-12-04 20:17 UTC; now superseded (`foundation_updated`) | 0.9565 (23 hidden pairs) | [`season2/minicheck/TEXT_SUMMARIZATION/v1/`](season2/minicheck/TEXT_SUMMARIZATION/v1/TEXT_SUMMARIZATION.safetensors) |
+| **348** | `FACT_CHECK` | was canonical champion until 2026-12-04 20:17 UTC; now superseded (`foundation_updated`) | 0.7667 (30 hidden pairs) | [`season2/minicheck/FACT_CHECK/v2b/`](season2/minicheck/FACT_CHECK/v2b/FACT_CHECK.safetensors) |
 
 Held-out results on pairs never used in training (a win means the correct answer scores above a
 faulty one; the same pairs for every judge):
@@ -58,8 +60,8 @@ Adapter files are immutable: register the Keccak-256 of the exact bytes. The fil
 
 ## More
 
-The submission text, the measurements and the full registration table (40 registrations, only 315
-and 348 active) are in the miner repository:
+The submission text, the measurements and the full registration table (40 registrations; 315 and 348 were the
+only ones active, until the 2026-12-04 foundation update) are in the miner repository:
 [`track2/SUBMISSION_PACK.md`](https://github.com/Harshyadav442277/miner/blob/main/track2/SUBMISSION_PACK.md).
 
 License: [MIT](LICENSE).
