@@ -8,6 +8,7 @@ They do not fit this foundation.
 | Intent family | File | Keccak-256 (registered hash) | SHA-256 | max_tokens |
 |---|---|---|---|---|
 | `TEXT_SUMMARIZATION` | `TEXT_SUMMARIZATION/v1/TEXT_SUMMARIZATION.safetensors` | `0x09af5fb0e388d4687476bbbfd39756e7d96b31bb60e81bc0e42d58e5f636256e` | `a2c9e0bb…ecdc1dbf` | 512 |
+| `SANCTIONS_SCREENING_MATCH` | `SANCTIONS_SCREENING_MATCH/v1/SANCTIONS_SCREENING_MATCH.safetensors` | `0x841deaf25245dd624e8e1c18d27c231aac79308c7735837e5c0f847d2e3def5c` | `eed079cf…d5164c1f` | 512 |
 | `FACT_CHECK` | `FACT_CHECK/v1/FACT_CHECK.safetensors` | `0x72531318bf986d365db00a9501f29dbeb51473ad5637d6c84abb72d5b486ea43` | `b6b39f76…554cd940` | 511 |
 
 Both: rank 8, alpha 16, LoRA on the query and value projections of all 24 layers plus a trained two-class head, class `judgment`.
@@ -68,3 +69,10 @@ No evaluation-pool row is in any training file: the wallet `0xdAd2…a39e` has u
 - 512 tokens; longer inputs are cut. The reference template cuts the task to 400 characters, which removes most of a long source.
 - FACT_CHECK and TEXT_SUMMARIZATION data are ours; the node's hidden pairs come from other contributors.
 - `FACT_CHECK` uses max_tokens 511 as the earlier registered package did. The reason for 511 is not recorded.
+
+## SANCTIONS_SCREENING_MATCH (added 2026-12-05)
+
+Trained on pairs built by `tools/build_sanctions_fields.py` from the public lists (OFAC SDN, OFAC non-SDN, UN, UK, EU; 33,902 parties). Pair types follow the failure modes contributors
+report for this intent in telegraphprotocol/bounties#78: one field of the answer (program set, canonical name, entry id, birth year, country) replaced by another real entity's value; a birth-year and country check against details in the question; the right entry credited to the wrong list; a hit claimed for an unlisted name. Seven answer styles, two of them held out of training; entities disjoint across splits; answer lengths equalised.
+
+Local held-out, foundation alone vs this adapter (torch bf16): 600 pairs 58.0% vs **78.8%**; 400 pairs in two unseen styles 57.5% vs **74.3%**. By type (600-pair set): birth-year/country checks 113/116, name swap 63/65, wrong list 37/37, unlisted false hit 82/82, program swap 111/191 (58%), entry-id swap 49/81 (60%), year swap 13/20, country swap 5/8. A first attempt on pairs whose only signal was the name stayed at chance for 500 steps (49.7-52.7% validation); the foundation cannot tell a listed name from an unlisted one without the list. The node's result is not known.
