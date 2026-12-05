@@ -1,0 +1,30 @@
+diff --git a/pkg/scoring/catalog/catalog.go b/pkg/scoring/catalog/catalog.go
+index 36b4030..d64a34c 100644
+--- a/pkg/scoring/catalog/catalog.go
++++ b/pkg/scoring/catalog/catalog.go
+@@ -17,6 +17,9 @@ package catalog
+ // final classification. The 32 purely-deterministic ("comparator only") intents
+ // are absent — they need no model and take the historical/comparator path.
+ var judgmentOrHybrid = map[string]struct{}{
++	// Added locally: judgment per GET /engine/v1/intents/<id> on 2026-12-05, missing from this compiled list.
++	"TEXT_SUMMARIZATION": {},
++	"FACT_CHECK":         {},
+ 	// ── Judgment (adapter only) — 11 ──────────────────────────────
+ 	"CODE_REVIEW":                {},
+ 	"LLM_OUTPUT_EVALUATION":      {},
+diff --git a/pkg/wasm/runtime/foundation.go b/pkg/wasm/runtime/foundation.go
+index 8a919f3..51843c0 100644
+--- a/pkg/wasm/runtime/foundation.go
++++ b/pkg/wasm/runtime/foundation.go
+@@ -128,6 +128,11 @@ type FoundationManifest struct {
+ 	Tokenizer string `json:"tokenizer,omitempty"`
+ 	VocabSize int    `json:"vocab_size"`
+ 	MaxTokens int    `json:"max_tokens"`
++	// Head and HeadSHA256 name the foundation's own two-class classifier (head.safetensors),
++	// present from the 2026-12-04 manifest (ec915083...). A scorer here carries its own head in the
++	// adapter package, so the fields are read and not used.
++	Head       string `json:"head,omitempty"`
++	HeadSHA256 string `json:"head_sha256,omitempty"`
+ }
+ 
+ // DefaultLanes is the scoring thread count when FOUNDATION_LANES is unset: one per
