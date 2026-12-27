@@ -1,4 +1,4 @@
-# Season II Part 2: eight evaluator adapters
+# Season II Part 2: nine evaluator adapters
 
 Built 26 to 28 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
 plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-class head on the network foundation
@@ -18,10 +18,11 @@ No adapter here is active on the network at the time of writing. All results bel
 | [`SHIP_RATE_ETA`](adapters/SHIP_RATE_ETA.safetensors) | Rate, delivery date and choice of carrier | 163/300 | **203/300** | 0.0001 |
 | [`RETURN_POLICY_VERIFY`](adapters/RETURN_POLICY_VERIFY.safetensors) | Whether an item is returnable and the refund due | 208/300 | **241/300** | 9e-06 |
 | [`SENSOR_TELEMETRY_VERIFY`](adapters/SENSOR_TELEMETRY_VERIFY.safetensors) | Whether a reading is right and inside its allowed band | 249/300 | **283/300** | 2e-08 |
+| [`CREDIT_SCORE_VERIFY`](adapters/CREDIT_SCORE_VERIFY.safetensors) | Score ranges, adverse factors, debt-to-income and the federal credit rules | 210/263 | **240/263** | 4e-05 |
 
-The 300 test pairs per intent are in `heldout/`. They use a different source, or different policies, wording and answer layout, from
+The test pairs per intent (300, or 263 for credit scores) are in `heldout/`. They use a different source, or different policies, wording and answer layout, from
 the training rows. On 120 unrelated TruthfulQA questions each of the first seven is level with the foundation or up to 3 pairs better. On
-300 others, the sensor adapter gets 255 and the foundation 261.
+300 others, the sensor adapter gets 255, the credit adapter 258 and the foundation 261.
 
 ### Judging when the reference is poor
 
@@ -29,6 +30,9 @@ References on the network are written by a model, and some refuse, give advice, 
 (`build/evidence.py`): when the reference does not help, the answer's own figures and limits must support its verdict. On 250 such cases with
 other devices, wording and layouts (`verify/evidence_SENSOR_TELEMETRY_VERIFY.jsonl`) it orders 210, the foundation 176 (p = 2e-05). It is still weak where a
 verdict contradicts the answer's own figures: 57 of 91, the same as the foundation.
+
+`CREDIT_SCORE_VERIFY` has 60 hand-written pairs, many with a useless or wrong reference (`verify/messy_CREDIT_SCORE_VERIFY.jsonl`): 49 against the
+foundation's 46, not a significant gain.
 
 Four intents also have a value-lookup test, the form their response schema scores (`verify/lookup_*.jsonl`, 150 pairs):
 return policy 136 to 146, weather 128 to 148, ship rate 124 to 147, sensors 129 to 150.
@@ -38,9 +42,9 @@ The released validator engine loaded every package and gave the same order as ou
 ## Limits
 
 - **Our gains may not carry over.** On 90 pairs of five other intents that the network sent our server in December, the first
-  seven order 74 to 79, the sensor adapter 79 and the foundation 74. None of these differences is significant. The sensor adapter's design was
+  seven order 74 to 79, the sensor adapter 79, the credit adapter 75 and the foundation 74. None of these differences is significant. The sensor adapter's design was
   informed by the kinds of reference seen in those pairs, so they are not an independent test of it.
-- All eight share a core trained on 15 intents, and much of the gain comes from it.
+- All nine share a core trained on 15 intents, and much of the gain comes from it.
 - For the rule-computed intents, one author wrote both the training and the test builder.
 - `COMMERCE_PURCHASE_VERIFY` is the weakest result (p = 0.03). `SHIP_RATE_ETA` is right on 68% of pairs. Derived arithmetic is weak.
 - English only. Text beyond 512 tokens is cut, as on the node.
@@ -62,6 +66,7 @@ The released validator engine loaded every package and gave the same order as ou
 | `SHIP_RATE_ETA` | `0x56195c109d964cf6318ffbbc1e5756fa0f26c121ae169a7aa2539cf22a84a949` |
 | `RETURN_POLICY_VERIFY` | `0xcbee5b143891f9ef10f8b98dd872ab9e1336a0e16cd7ec16aaaedc38d8b5b873` |
 | `SENSOR_TELEMETRY_VERIFY` | `0x08f148d698ae12cb4beb92623bcf3a65eaac18ee4a35e0fda168defda93d564a` |
+| `CREDIT_SCORE_VERIFY` | `0x16a69e28a64c259ff175c53d09479ea6ddc05983b76fbe27d6e79d8a083d8417` |
 
 `build/` writes the pairs and `tools/` trains, exports and compares; `VERSIONS.md` pins every library and dataset. The shared core's
 checkpoint and an integrity suite (manipulated answers) are not here; judges can have both privately.
@@ -69,7 +74,8 @@ checkpoint and an integrity suite (manipulated answers) are not here; judges can
 ## Sources and disclosure
 
 - Entities: WNUT-17 (CC BY 4.0), tweets for training, Reddit and Stack Exchange for the test. Weather: NOAA daily records from
-  vega-datasets, Seattle for training, New York for the test. The other six are computed from records our builders invent; the
+  vega-datasets, Seattle for training, New York for the test. Credit scores: US federal regulations (public domain), hand-written
+  facts and computed cases, plus unrelated rows from VitaminC (CC BY-SA 3.0) and HaluEval (Apache-2.0). The other six are computed from records our builders invent; the
   merchants, carriers, orders and devices in them are not real. The sensor adapter also saw 300 SQuAD 2.0 questions (CC BY-SA 4.0).
-- The same wallet runs the miner LiveCert. It does not serve these eight intents. No training row contains a miner's answer, name, wallet or
+- The same wallet runs the miner LiveCert. It does not serve these nine intents. No training row contains a miner's answer, name, wallet or
   field layout, and none comes from the evaluation pool.
