@@ -1,6 +1,6 @@
-# Season II Part 2: seven evaluator adapters
+# Season II Part 2: eight evaluator adapters
 
-Built 26 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
+Built 26 to 28 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
 plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-class head on the network foundation
 `ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726` (MiniCheck-DeBERTa-v3-Large), format `lora-v2`, 512 tokens.
 
@@ -17,20 +17,30 @@ No adapter here is active on the network at the time of writing. All results bel
 | [`COMMERCE_PURCHASE_VERIFY`](adapters/COMMERCE_PURCHASE_VERIFY.safetensors) | Whether a claimed purchase matches the merchant record | 243/300 | **259/300** | 0.03 |
 | [`SHIP_RATE_ETA`](adapters/SHIP_RATE_ETA.safetensors) | Rate, delivery date and choice of carrier | 163/300 | **203/300** | 0.0001 |
 | [`RETURN_POLICY_VERIFY`](adapters/RETURN_POLICY_VERIFY.safetensors) | Whether an item is returnable and the refund due | 208/300 | **241/300** | 9e-06 |
+| [`SENSOR_TELEMETRY_VERIFY`](adapters/SENSOR_TELEMETRY_VERIFY.safetensors) | Whether a reading is right and inside its allowed band | 249/300 | **283/300** | 2e-08 |
 
 The 300 test pairs per intent are in `heldout/`. They use a different source, or different policies, wording and answer layout, from
-the training rows. On 120 unrelated TruthfulQA questions each adapter is level with the foundation or up to 3 pairs better.
+the training rows. On 120 unrelated TruthfulQA questions each of the first seven is level with the foundation or up to 3 pairs better. On
+300 others, the sensor adapter gets 255 and the foundation 261.
 
-Three intents also have a value-lookup test, the form their response schema scores (`verify/lookup_*.jsonl`, 150 pairs):
-return policy 136 to 146, weather 128 to 148, ship rate 124 to 147.
+### Judging when the reference is poor
+
+References on the network are written by a model, and some refuse, give advice, or are wrong. `SENSOR_TELEMETRY_VERIFY` was trained for that
+(`build/evidence.py`): when the reference does not help, the answer's own figures and limits must support its verdict. On 250 such cases with
+other devices, wording and layouts (`verify/evidence_SENSOR_TELEMETRY_VERIFY.jsonl`) it orders 210, the foundation 176 (p = 2e-05). It is still weak where a
+verdict contradicts the answer's own figures: 57 of 91, the same as the foundation.
+
+Four intents also have a value-lookup test, the form their response schema scores (`verify/lookup_*.jsonl`, 150 pairs):
+return policy 136 to 146, weather 128 to 148, ship rate 124 to 147, sensors 129 to 150.
 
 The released validator engine loaded every package and gave the same order as our own scoring on 15 of 15 pairs each.
 
 ## Limits
 
-- **Our gains may not carry over.** On 90 pairs of five other intents that the network sent our server in December, these adapters
-  order 74 to 79 and the foundation 74, a difference too small to be significant.
-- All seven share a core trained on 15 intents, and much of the gain comes from it.
+- **Our gains may not carry over.** On 90 pairs of five other intents that the network sent our server in December, the first
+  seven order 74 to 79, the sensor adapter 79 and the foundation 74. None of these differences is significant. The sensor adapter's design was
+  informed by the kinds of reference seen in those pairs, so they are not an independent test of it.
+- All eight share a core trained on 15 intents, and much of the gain comes from it.
 - For the rule-computed intents, one author wrote both the training and the test builder.
 - `COMMERCE_PURCHASE_VERIFY` is the weakest result (p = 0.03). `SHIP_RATE_ETA` is right on 68% of pairs. Derived arithmetic is weak.
 - English only. Text beyond 512 tokens is cut, as on the node.
@@ -51,6 +61,7 @@ The released validator engine loaded every package and gave the same order as ou
 | `COMMERCE_PURCHASE_VERIFY` | `0x6709ccfd3ab8c38f8253641ac66f0608e3e4885ad5f57b90ca4b97b784ced70d` |
 | `SHIP_RATE_ETA` | `0x56195c109d964cf6318ffbbc1e5756fa0f26c121ae169a7aa2539cf22a84a949` |
 | `RETURN_POLICY_VERIFY` | `0xcbee5b143891f9ef10f8b98dd872ab9e1336a0e16cd7ec16aaaedc38d8b5b873` |
+| `SENSOR_TELEMETRY_VERIFY` | `0x08f148d698ae12cb4beb92623bcf3a65eaac18ee4a35e0fda168defda93d564a` |
 
 `build/` writes the pairs and `tools/` trains, exports and compares; `VERSIONS.md` pins every library and dataset. The shared core's
 checkpoint and an integrity suite (manipulated answers) are not here; judges can have both privately.
@@ -58,7 +69,7 @@ checkpoint and an integrity suite (manipulated answers) are not here; judges can
 ## Sources and disclosure
 
 - Entities: WNUT-17 (CC BY 4.0), tweets for training, Reddit and Stack Exchange for the test. Weather: NOAA daily records from
-  vega-datasets, Seattle for training, New York for the test. The other five are computed from records our builders invent; the
-  merchants, carriers and orders in them are not real.
-- The same wallet runs the miner LiveCert. It does not serve these seven intents. No training row contains a miner's answer, name, wallet or
+  vega-datasets, Seattle for training, New York for the test. The other six are computed from records our builders invent; the
+  merchants, carriers, orders and devices in them are not real. The sensor adapter also saw 300 SQuAD 2.0 questions (CC BY-SA 4.0).
+- The same wallet runs the miner LiveCert. It does not serve these eight intents. No training row contains a miner's answer, name, wallet or
   field layout, and none comes from the evaluation pool.

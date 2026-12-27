@@ -44,7 +44,7 @@ submission discloses it.
 
 ## Season II Part 2 (December 2026)
 
-Seven new adapters with their test rows, code and limits are in [`season2/part2/`](season2/part2/README.md). The sections above
+Eight new adapters with their test rows, code and limits are in [`season2/part2/`](season2/part2/README.md). The sections above
 describe Part 1 and were last updated on 2026-12-04.
 
 ## Layout
