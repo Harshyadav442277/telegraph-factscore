@@ -1409,6 +1409,176 @@
    }
   }
  },
+ "HOTEL_AVAILABILITY": {
+  "test": {
+   "n": 300,
+   "foundation": 179,
+   "adapter": 201,
+   "p": 0.017,
+   "kinds": {
+    "availability": [
+     63,
+     69,
+     135
+    ],
+    "cancellation": [
+     44,
+     52,
+     57
+    ],
+    "rate": [
+     47,
+     52,
+     59
+    ],
+    "total": [
+     25,
+     28,
+     49
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 139,
+   "adapter": 146,
+   "p": 0.53,
+   "kinds": {
+    "availability": [
+     58,
+     67,
+     135
+    ],
+    "cancellation": [
+     28,
+     27,
+     57
+    ],
+    "rate": [
+     30,
+     28,
+     59
+    ],
+    "total": [
+     23,
+     24,
+     49
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 134,
+   "adapter": 143,
+   "p": 0.33,
+   "kinds": {
+    "availability": [
+     50,
+     59,
+     135
+    ],
+    "cancellation": [
+     35,
+     28,
+     57
+    ],
+    "rate": [
+     25,
+     34,
+     59
+    ],
+    "total": [
+     24,
+     22,
+     49
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 218,
+   "adapter": 201,
+   "p": 0.019,
+   "kinds": {
+    "availability": [
+     94,
+     74,
+     135
+    ],
+    "cancellation": [
+     50,
+     51,
+     57
+    ],
+    "rate": [
+     52,
+     53,
+     59
+    ],
+    "total": [
+     22,
+     23,
+     49
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 283,
+   "adapter": 281,
+   "p": 0.79,
+   "kinds": {
+    "availability": [
+     130,
+     128,
+     135
+    ],
+    "cancellation": [
+     56,
+     55,
+     57
+    ],
+    "rate": [
+     53,
+     54,
+     59
+    ],
+    "total": [
+     44,
+     44,
+     49
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 223,
+   "adapter": 283,
+   "p": 2.1e-13,
+   "kinds": {
+    "availability": [
+     104,
+     128,
+     135
+    ],
+    "cancellation": [
+     38,
+     55,
+     57
+    ],
+    "rate": [
+     47,
+     54,
+     59
+    ],
+    "total": [
+     34,
+     46,
+     49
+    ]
+   }
+  }
+ },
  "RETURN_POLICY_VERIFY": {
   "test": {
    "n": 300,
@@ -2305,6 +2475,176 @@
      145,
      175,
      175
+    ]
+   }
+  }
+ },
+ "TRAVEL_TRANSIT_LOCK": {
+  "test": {
+   "n": 300,
+   "foundation": 192,
+   "adapter": 236,
+   "p": 0.00014,
+   "kinds": {
+    "departure": [
+     60,
+     76,
+     79
+    ],
+    "expiry": [
+     29,
+     43,
+     51
+    ],
+    "seats": [
+     25,
+     33,
+     33
+    ],
+    "verdict": [
+     78,
+     84,
+     137
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 179,
+   "adapter": 210,
+   "p": 0.00024,
+   "kinds": {
+    "departure": [
+     49,
+     75,
+     79
+    ],
+    "expiry": [
+     30,
+     32,
+     51
+    ],
+    "seats": [
+     26,
+     32,
+     33
+    ],
+    "verdict": [
+     74,
+     71,
+     137
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 172,
+   "adapter": 194,
+   "p": 0.035,
+   "kinds": {
+    "departure": [
+     51,
+     71,
+     79
+    ],
+    "expiry": [
+     27,
+     22,
+     51
+    ],
+    "seats": [
+     22,
+     27,
+     33
+    ],
+    "verdict": [
+     72,
+     74,
+     137
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 255,
+   "adapter": 251,
+   "p": 0.73,
+   "kinds": {
+    "departure": [
+     67,
+     78,
+     79
+    ],
+    "expiry": [
+     42,
+     47,
+     51
+    ],
+    "seats": [
+     32,
+     33,
+     33
+    ],
+    "verdict": [
+     114,
+     93,
+     137
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 283,
+   "adapter": 270,
+   "p": 0.0072,
+   "kinds": {
+    "departure": [
+     75,
+     72,
+     79
+    ],
+    "expiry": [
+     50,
+     45,
+     51
+    ],
+    "seats": [
+     29,
+     26,
+     33
+    ],
+    "verdict": [
+     129,
+     127,
+     137
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 210,
+   "adapter": 277,
+   "p": 2.4e-14,
+   "kinds": {
+    "departure": [
+     51,
+     72,
+     79
+    ],
+    "expiry": [
+     40,
+     47,
+     51
+    ],
+    "seats": [
+     24,
+     31,
+     33
+    ],
+    "verdict": [
+     95,
+     127,
+     137
     ]
    }
   }

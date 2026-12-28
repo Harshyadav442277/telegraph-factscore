@@ -17,7 +17,7 @@ def table(head, rows):
     return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
 
 
-out = ["# Evidence for the fourteen adapters", "",
+out = [f"# Evidence for the {len(res)} adapters", "",
        "Measured 28 December 2026 with `tools/verify.py` in 32-bit floats, the precision the node uses. The counts can differ by a few pairs from",
        "`README.md`, whose first tables were measured in bf16. Each cell is **bare foundation → adapter**, pairs ranked in the right order.",
        "`*` marks a difference with exact McNemar p < 0.05, in either direction.", "",
@@ -53,6 +53,6 @@ out += table(["Intent", "training rows", "same question", "same question and ans
 out += ["", "## What this does not show", "",
         "- The test pairs are ours. On pairs the network sent our server for other intents, the gains over the foundation mostly did not appear.",
         "- For the rule-computed intents, one author wrote both the training and the test builder.",
-        "- The adapters share one core.", ""]
+        "- The adapters share one core.", "- The two booking adapters are each right on 11 of the first 15 test pairs, the public check's minimum.", ""]
 Path(sys.argv[3]).write_text("\n".join(out), encoding="utf-8")
 print(len(res), "intents,", len(worse), "weak spots")

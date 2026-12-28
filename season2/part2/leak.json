@@ -59,6 +59,16 @@
   "repeated_test_prompts": 0,
   "tied_answers": 0
  },
+ "HOTEL_AVAILABILITY": {
+  "test": 300,
+  "train": 4797,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 4,
+  "tied_answers": 0
+ },
  "RETURN_POLICY_VERIFY": {
   "test": 300,
   "train": 7580,
@@ -117,6 +127,16 @@
   "near_prompt": 0,
   "duplicate_test_pairs": 0,
   "repeated_test_prompts": 4,
+  "tied_answers": 0
+ },
+ "TRAVEL_TRANSIT_LOCK": {
+  "test": 300,
+  "train": 4797,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
   "tied_answers": 0
  },
  "VULNERABILITY_TRIAGE": {
