@@ -1,4 +1,4 @@
-# Season II Part 2: fourteen evaluator adapters
+# Season II Part 2: sixteen evaluator adapters
 
 Built 26 to 28 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
 plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-class head on the network foundation
@@ -91,11 +91,26 @@ Limits of these five: `CODE_GENERATION` is near chance on real bugs (QuixBugs 31
 trained on SemEval STS 2012-2016. Code training rows come from MBPP (CC BY 4.0), tests from HumanEval and QuixBugs (MIT); CVE rows come from the
 CVE List V5 and CISA KEV.
 
+## Two booking adapters (added 28 December)
+
+Built and tested by the rule in this folder's history, written before training: own test significantly above the foundation, at least 74 of 90 pairs
+the network sent our server for other intents, at least 254 of 300 unrelated questions.
+
+| Intent | What it measures | Bare foundation | Adapter | Exact McNemar p | Network pairs, of 90 | Keccak-256 |
+|---|---|---:|---:|---:|---:|---|
+| `TRAVEL_TRANSIT_LOCK` | Whether a fare hold or booking guarantee still stands, its expiry and seats | 193/300 | **238/300** | 8e-05 | 77 | `0xcb401c762d618393c0ce2b9b78a7407b4deac26827f837d456d6bc56e85e17f5` |
+| `HOTEL_AVAILABILITY` | Whether a room is free, its rate, total and cancellation terms | 180/300 | **200/300** | 0.031 | 75 | `0xe0eeffd770b10e1c21db398c6e364baeedf0fdb158598bf4a787a8fcc5b52d9f` |
+
+(The bare foundation orders 74 of the 90.) Limits: `HOTEL_AVAILABILITY` passes narrowly and is right on only two pairs in three.
+`TRAVEL_TRANSIT_LOCK` is right on 85 of 137 verdict pairs. About one test reference in five is deliberately useless. The hotels, bookings and
+records are invented by `build/booking.py`, which wrote both training and test; unrelated training rows come from VitaminC (CC BY-SA 3.0),
+HaluEval (Apache-2.0) and the shared core's rows.
+
 ## Sources and disclosure
 
 - Entities: WNUT-17 (CC BY 4.0), tweets for training, Reddit and Stack Exchange for the test. Weather: NOAA daily records from
   vega-datasets, Seattle for training, New York for the test. Credit scores: US federal regulations (public domain), hand-written
   facts and computed cases, plus unrelated rows from VitaminC (CC BY-SA 3.0) and HaluEval (Apache-2.0). The other six are computed from records our builders invent; the
   merchants, carriers, orders and devices in them are not real. The sensor adapter also saw 300 SQuAD 2.0 questions (CC BY-SA 4.0).
-- The same wallet runs the miner LiveCert. Of the fourteen intents here it serves one, VULNERABILITY_TRIAGE, so that adapter would judge our own miner. No training row contains a miner's answer, name, wallet or
+- The same wallet runs the miner LiveCert. Of the sixteen intents here it serves one, VULNERABILITY_TRIAGE, so that adapter would judge our own miner. No training row contains a miner's answer, name, wallet or
   field layout, and none comes from the evaluation pool.
