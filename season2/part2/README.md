@@ -1,4 +1,4 @@
-# Season II Part 2: nine evaluator adapters
+# Season II Part 2: fourteen evaluator adapters
 
 Built 26 to 28 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
 plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-class head on the network foundation
@@ -71,11 +71,29 @@ The released validator engine loaded every package and gave the same order as ou
 `build/` writes the pairs and `tools/` trains, exports and compares; `VERSIONS.md` pins every library and dataset. The shared core's
 checkpoint and an integrity suite (manipulated answers) are not here; judges can have both privately.
 
+## Five more adapters (added 28 December)
+
+Built 26 December in the same way. Their test rows are in `heldout/`, except SEMANTIC_SIMILARITY's: they come from SICK 2014, whose licence is
+non-commercial, and can be shown to judges privately.
+
+| Intent | What it measures | Bare foundation | Adapter | Exact McNemar p | Keccak-256 |
+|---|---|---:|---:|---:|---|
+| `TRAVEL_DISRUPTION` | Flight status, delay, ground stop and gate against the operations feed | 239/300 | **279/300** | 1e-08 | `0xd246f4a48a1451a8106e541cae7dd4b4725858b4112d8c61ba69226cba7f033e` |
+| `SLA_COMPLIANCE` | Whether measured service met the contract, and the credit due | 228/300 | **264/300** | 4e-08 | `0x5125f7b783f71816ae4387a13a395ed970d888d7cd7ce5ee1e244f06b5c05702` |
+| `VULNERABILITY_TRIAGE` | Patch order from known exploitation, CVSS and exposure | 178/300 | **227/300** | 2e-06 | `0x426ff3610aec1f6cac15ccf3d88be1f2556d979a6198b3c688c3759218e0f262` |
+| `CODE_GENERATION` | Code that runs correctly against near-identical code that fails its tests | 166/300 | **193/300** | 0.002 | `0x76a5b693214399fb2fb12f84a80b4eeabf382abb78eba711624c18be7ef22524` |
+| `SEMANTIC_SIMILARITY` | Similarity scores that match human ratings | 231/300 | **270/300** | 2e-07 | `0xa3ea59d377517752257d6696374d76138c96929ea1483db9bc54d71bc178de13` |
+
+Limits of these five: `CODE_GENERATION` is near chance on real bugs (QuixBugs 31/56, foundation 29/56), so its gain is on machine-made bugs.
+`VULNERABILITY_TRIAGE` shares 3 of 335 CVEs between training and test (10 of 300 rows; without them 170 to 216 of 290). `SEMANTIC_SIMILARITY` was
+trained on SemEval STS 2012-2016. Code training rows come from MBPP (CC BY 4.0), tests from HumanEval and QuixBugs (MIT); CVE rows come from the
+CVE List V5 and CISA KEV.
+
 ## Sources and disclosure
 
 - Entities: WNUT-17 (CC BY 4.0), tweets for training, Reddit and Stack Exchange for the test. Weather: NOAA daily records from
   vega-datasets, Seattle for training, New York for the test. Credit scores: US federal regulations (public domain), hand-written
   facts and computed cases, plus unrelated rows from VitaminC (CC BY-SA 3.0) and HaluEval (Apache-2.0). The other six are computed from records our builders invent; the
   merchants, carriers, orders and devices in them are not real. The sensor adapter also saw 300 SQuAD 2.0 questions (CC BY-SA 4.0).
-- The same wallet runs the miner LiveCert. It does not serve these nine intents. No training row contains a miner's answer, name, wallet or
+- The same wallet runs the miner LiveCert. Of the fourteen intents here it serves one, VULNERABILITY_TRIAGE, so that adapter would judge our own miner. No training row contains a miner's answer, name, wallet or
   field layout, and none comes from the evaluation pool.
