@@ -1,0 +1,142 @@
+{
+ "CARRIER_SERVICEABILITY": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "CODE_GENERATION": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 98,
+  "tied_answers": 0
+ },
+ "COMMERCE_PURCHASE_VERIFY": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "CREDIT_SCORE_VERIFY": {
+  "test": 263,
+  "train": 4851,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 2,
+  "repeated_test_prompts": 9,
+  "tied_answers": 0
+ },
+ "ENTITY_EXTRACTION": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 26,
+  "tied_answers": 0
+ },
+ "FARE_RULE_VERIFY": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "RETURN_POLICY_VERIFY": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "SEMANTIC_SIMILARITY": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 4,
+  "tied_answers": 0
+ },
+ "SENSOR_TELEMETRY_VERIFY": {
+  "test": 300,
+  "train": 13030,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "SHIP_RATE_ETA": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "SLA_COMPLIANCE": {
+  "test": 300,
+  "train": 13030,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "TRAVEL_DISRUPTION": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 4,
+  "tied_answers": 0
+ },
+ "VULNERABILITY_TRIAGE": {
+  "test": 300,
+  "train": 7580,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
+ "WEATHER_FORECAST_VERIFY": {
+  "test": 300,
+  "train": 7570,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ }
+}

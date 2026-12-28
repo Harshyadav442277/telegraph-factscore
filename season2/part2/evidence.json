@@ -1,0 +1,2652 @@
+{
+ "CARRIER_SERVICEABILITY": {
+  "test": {
+   "n": 300,
+   "foundation": 223,
+   "adapter": 250,
+   "p": 0.00014,
+   "kinds": {
+    "refusal": [
+     12,
+     29,
+     29
+    ],
+    "verdict_flip": [
+     184,
+     195,
+     235
+    ],
+    "wrong_reason": [
+     27,
+     26,
+     36
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 156,
+   "adapter": 164,
+   "p": 0.4,
+   "kinds": {
+    "refusal": [
+     13,
+     27,
+     29
+    ],
+    "verdict_flip": [
+     120,
+     116,
+     235
+    ],
+    "wrong_reason": [
+     23,
+     21,
+     36
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 158,
+   "adapter": 171,
+   "p": 0.15,
+   "kinds": {
+    "refusal": [
+     12,
+     27,
+     29
+    ],
+    "verdict_flip": [
+     124,
+     129,
+     235
+    ],
+    "wrong_reason": [
+     22,
+     15,
+     36
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 271,
+   "adapter": 252,
+   "p": 0.00031,
+   "kinds": {
+    "refusal": [
+     29,
+     29,
+     29
+    ],
+    "verdict_flip": [
+     208,
+     194,
+     235
+    ],
+    "wrong_reason": [
+     34,
+     29,
+     36
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     29,
+     29,
+     29
+    ],
+    "verdict_flip": [
+     235,
+     235,
+     235
+    ],
+    "wrong_reason": [
+     36,
+     36,
+     36
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 249,
+   "adapter": 286,
+   "p": 4.3e-07,
+   "kinds": {
+    "refusal": [
+     25,
+     29,
+     29
+    ],
+    "verdict_flip": [
+     194,
+     226,
+     235
+    ],
+    "wrong_reason": [
+     30,
+     31,
+     36
+    ]
+   }
+  }
+ },
+ "CODE_GENERATION": {
+  "test": {
+   "n": 300,
+   "foundation": 162,
+   "adapter": 191,
+   "p": 0.00091,
+   "kinds": {
+    "bin": [
+     29,
+     33,
+     53
+    ],
+    "bool": [
+     3,
+     3,
+     7
+    ],
+    "call": [
+     19,
+     20,
+     29
+    ],
+    "cmp": [
+     36,
+     41,
+     55
+    ],
+    "const": [
+     53,
+     68,
+     112
+    ],
+    "neg": [
+     12,
+     15,
+     28
+    ],
+    "range": [
+     2,
+     3,
+     6
+    ],
+    "ret": [
+     8,
+     8,
+     10
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 143,
+   "adapter": 165,
+   "p": 0.021,
+   "kinds": {
+    "bin": [
+     27,
+     28,
+     53
+    ],
+    "bool": [
+     4,
+     4,
+     7
+    ],
+    "call": [
+     17,
+     21,
+     29
+    ],
+    "cmp": [
+     30,
+     32,
+     55
+    ],
+    "const": [
+     48,
+     58,
+     112
+    ],
+    "neg": [
+     9,
+     13,
+     28
+    ],
+    "range": [
+     2,
+     3,
+     6
+    ],
+    "ret": [
+     6,
+     6,
+     10
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 123,
+   "adapter": 150,
+   "p": 0.0036,
+   "kinds": {
+    "bin": [
+     24,
+     27,
+     53
+    ],
+    "bool": [
+     3,
+     4,
+     7
+    ],
+    "call": [
+     16,
+     15,
+     29
+    ],
+    "cmp": [
+     25,
+     33,
+     55
+    ],
+    "const": [
+     40,
+     52,
+     112
+    ],
+    "neg": [
+     7,
+     13,
+     28
+    ],
+    "range": [
+     3,
+     1,
+     6
+    ],
+    "ret": [
+     5,
+     5,
+     10
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 185,
+   "adapter": 158,
+   "p": 0.00036,
+   "kinds": {
+    "bin": [
+     33,
+     27,
+     53
+    ],
+    "bool": [
+     2,
+     1,
+     7
+    ],
+    "call": [
+     20,
+     16,
+     29
+    ],
+    "cmp": [
+     36,
+     39,
+     55
+    ],
+    "const": [
+     67,
+     53,
+     112
+    ],
+    "neg": [
+     17,
+     13,
+     28
+    ],
+    "range": [
+     1,
+     1,
+     6
+    ],
+    "ret": [
+     9,
+     8,
+     10
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 298,
+   "adapter": 298,
+   "p": 1.0,
+   "kinds": {
+    "bin": [
+     53,
+     53,
+     53
+    ],
+    "bool": [
+     7,
+     7,
+     7
+    ],
+    "call": [
+     29,
+     29,
+     29
+    ],
+    "cmp": [
+     55,
+     55,
+     55
+    ],
+    "const": [
+     111,
+     111,
+     112
+    ],
+    "neg": [
+     28,
+     28,
+     28
+    ],
+    "range": [
+     5,
+     5,
+     6
+    ],
+    "ret": [
+     10,
+     10,
+     10
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 221,
+   "adapter": 272,
+   "p": 8.6e-14,
+   "kinds": {
+    "bin": [
+     40,
+     49,
+     53
+    ],
+    "bool": [
+     6,
+     6,
+     7
+    ],
+    "call": [
+     20,
+     26,
+     29
+    ],
+    "cmp": [
+     39,
+     50,
+     55
+    ],
+    "const": [
+     87,
+     102,
+     112
+    ],
+    "neg": [
+     18,
+     26,
+     28
+    ],
+    "range": [
+     2,
+     3,
+     6
+    ],
+    "ret": [
+     9,
+     10,
+     10
+    ]
+   }
+  }
+ },
+ "COMMERCE_PURCHASE_VERIFY": {
+  "test": {
+   "n": 300,
+   "foundation": 243,
+   "adapter": 259,
+   "p": 0.033,
+   "kinds": {
+    "refusal": [
+     23,
+     25,
+     25
+    ],
+    "verdict_flip": [
+     143,
+     157,
+     186
+    ],
+    "wrong_reason": [
+     26,
+     20,
+     32
+    ],
+    "wrong_total": [
+     51,
+     57,
+     57
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 177,
+   "adapter": 168,
+   "p": 0.44,
+   "kinds": {
+    "refusal": [
+     20,
+     24,
+     25
+    ],
+    "verdict_flip": [
+     101,
+     91,
+     186
+    ],
+    "wrong_reason": [
+     13,
+     9,
+     32
+    ],
+    "wrong_total": [
+     43,
+     44,
+     57
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 142,
+   "adapter": 149,
+   "p": 0.49,
+   "kinds": {
+    "refusal": [
+     18,
+     21,
+     25
+    ],
+    "verdict_flip": [
+     85,
+     88,
+     186
+    ],
+    "wrong_reason": [
+     10,
+     10,
+     32
+    ],
+    "wrong_total": [
+     29,
+     30,
+     57
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 276,
+   "adapter": 275,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     25,
+     25,
+     25
+    ],
+    "verdict_flip": [
+     163,
+     162,
+     186
+    ],
+    "wrong_reason": [
+     31,
+     31,
+     32
+    ],
+    "wrong_total": [
+     57,
+     57,
+     57
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     25,
+     25,
+     25
+    ],
+    "verdict_flip": [
+     186,
+     186,
+     186
+    ],
+    "wrong_reason": [
+     32,
+     32,
+     32
+    ],
+    "wrong_total": [
+     57,
+     57,
+     57
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 225,
+   "adapter": 300,
+   "p": 5.3e-23,
+   "kinds": {
+    "refusal": [
+     18,
+     25,
+     25
+    ],
+    "verdict_flip": [
+     145,
+     186,
+     186
+    ],
+    "wrong_reason": [
+     24,
+     32,
+     32
+    ],
+    "wrong_total": [
+     38,
+     57,
+     57
+    ]
+   }
+  }
+ },
+ "CREDIT_SCORE_VERIFY": {
+  "test": {
+   "n": 263,
+   "foundation": 212,
+   "adapter": 242,
+   "p": 2.4e-05,
+   "kinds": {
+    "adverse_factor": [
+     12,
+     14,
+     15
+    ],
+    "band": [
+     26,
+     27,
+     31
+    ],
+    "dti": [
+     25,
+     23,
+     28
+    ],
+    "fact": [
+     16,
+     19,
+     20
+    ],
+    "mid_score": [
+     14,
+     16,
+     17
+    ],
+    "other_case": [
+     1,
+     2,
+     2
+    ],
+    "refusal": [
+     12,
+     16,
+     16
+    ],
+    "reporting_age": [
+     11,
+     10,
+     11
+    ],
+    "rule_entity": [
+     12,
+     19,
+     21
+    ],
+    "rule_number": [
+     20,
+     23,
+     23
+    ],
+    "rule_polarity": [
+     18,
+     23,
+     25
+    ],
+    "rule_verdict": [
+     11,
+     10,
+     12
+    ],
+    "table_cell": [
+     15,
+     19,
+     19
+    ],
+    "utilization": [
+     19,
+     21,
+     23
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 263,
+   "foundation": 139,
+   "adapter": 146,
+   "p": 0.53,
+   "kinds": {
+    "adverse_factor": [
+     9,
+     7,
+     15
+    ],
+    "band": [
+     17,
+     15,
+     31
+    ],
+    "dti": [
+     18,
+     13,
+     28
+    ],
+    "fact": [
+     13,
+     16,
+     20
+    ],
+    "mid_score": [
+     11,
+     8,
+     17
+    ],
+    "other_case": [
+     1,
+     0,
+     2
+    ],
+    "refusal": [
+     8,
+     11,
+     16
+    ],
+    "reporting_age": [
+     11,
+     8,
+     11
+    ],
+    "rule_entity": [
+     7,
+     13,
+     21
+    ],
+    "rule_number": [
+     9,
+     15,
+     23
+    ],
+    "rule_polarity": [
+     7,
+     17,
+     25
+    ],
+    "rule_verdict": [
+     7,
+     5,
+     12
+    ],
+    "table_cell": [
+     9,
+     7,
+     19
+    ],
+    "utilization": [
+     12,
+     11,
+     23
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 263,
+   "foundation": 144,
+   "adapter": 155,
+   "p": 0.29,
+   "kinds": {
+    "adverse_factor": [
+     10,
+     10,
+     15
+    ],
+    "band": [
+     20,
+     18,
+     31
+    ],
+    "dti": [
+     14,
+     12,
+     28
+    ],
+    "fact": [
+     13,
+     18,
+     20
+    ],
+    "mid_score": [
+     8,
+     6,
+     17
+    ],
+    "other_case": [
+     1,
+     0,
+     2
+    ],
+    "refusal": [
+     7,
+     14,
+     16
+    ],
+    "reporting_age": [
+     8,
+     6,
+     11
+    ],
+    "rule_entity": [
+     10,
+     9,
+     21
+    ],
+    "rule_number": [
+     13,
+     14,
+     23
+    ],
+    "rule_polarity": [
+     9,
+     16,
+     25
+    ],
+    "rule_verdict": [
+     9,
+     9,
+     12
+    ],
+    "table_cell": [
+     8,
+     9,
+     19
+    ],
+    "utilization": [
+     14,
+     14,
+     23
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 263,
+   "foundation": 247,
+   "adapter": 236,
+   "p": 0.043,
+   "kinds": {
+    "adverse_factor": [
+     15,
+     14,
+     15
+    ],
+    "band": [
+     29,
+     27,
+     31
+    ],
+    "dti": [
+     27,
+     25,
+     28
+    ],
+    "fact": [
+     20,
+     18,
+     20
+    ],
+    "mid_score": [
+     16,
+     15,
+     17
+    ],
+    "other_case": [
+     2,
+     2,
+     2
+    ],
+    "refusal": [
+     16,
+     16,
+     16
+    ],
+    "reporting_age": [
+     10,
+     10,
+     11
+    ],
+    "rule_entity": [
+     14,
+     15,
+     21
+    ],
+    "rule_number": [
+     21,
+     22,
+     23
+    ],
+    "rule_polarity": [
+     24,
+     23,
+     25
+    ],
+    "rule_verdict": [
+     12,
+     11,
+     12
+    ],
+    "table_cell": [
+     19,
+     19,
+     19
+    ],
+    "utilization": [
+     22,
+     19,
+     23
+    ]
+   }
+  },
+  "echo": {
+   "n": 263,
+   "foundation": 245,
+   "adapter": 224,
+   "p": 0.00051,
+   "kinds": {
+    "adverse_factor": [
+     15,
+     14,
+     15
+    ],
+    "band": [
+     25,
+     25,
+     31
+    ],
+    "dti": [
+     27,
+     22,
+     28
+    ],
+    "fact": [
+     13,
+     12,
+     20
+    ],
+    "mid_score": [
+     17,
+     14,
+     17
+    ],
+    "other_case": [
+     2,
+     2,
+     2
+    ],
+    "refusal": [
+     15,
+     13,
+     16
+    ],
+    "reporting_age": [
+     11,
+     10,
+     11
+    ],
+    "rule_entity": [
+     21,
+     21,
+     21
+    ],
+    "rule_number": [
+     23,
+     23,
+     23
+    ],
+    "rule_polarity": [
+     25,
+     25,
+     25
+    ],
+    "rule_verdict": [
+     12,
+     10,
+     12
+    ],
+    "table_cell": [
+     19,
+     19,
+     19
+    ],
+    "utilization": [
+     20,
+     14,
+     23
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 263,
+   "foundation": 210,
+   "adapter": 254,
+   "p": 1e-09,
+   "kinds": {
+    "adverse_factor": [
+     11,
+     14,
+     15
+    ],
+    "band": [
+     25,
+     29,
+     31
+    ],
+    "dti": [
+     21,
+     28,
+     28
+    ],
+    "fact": [
+     15,
+     19,
+     20
+    ],
+    "mid_score": [
+     12,
+     16,
+     17
+    ],
+    "other_case": [
+     2,
+     2,
+     2
+    ],
+    "refusal": [
+     14,
+     15,
+     16
+    ],
+    "reporting_age": [
+     7,
+     11,
+     11
+    ],
+    "rule_entity": [
+     19,
+     21,
+     21
+    ],
+    "rule_number": [
+     20,
+     22,
+     23
+    ],
+    "rule_polarity": [
+     24,
+     25,
+     25
+    ],
+    "rule_verdict": [
+     11,
+     11,
+     12
+    ],
+    "table_cell": [
+     17,
+     19,
+     19
+    ],
+    "utilization": [
+     12,
+     22,
+     23
+    ]
+   }
+  }
+ },
+ "ENTITY_EXTRACTION": {
+  "test": {
+   "n": 300,
+   "foundation": 245,
+   "adapter": 269,
+   "p": 0.00054,
+   "kinds": {
+    "boundary": [
+     16,
+     15,
+     21
+    ],
+    "invented": [
+     91,
+     103,
+     111
+    ],
+    "missed": [
+     17,
+     18,
+     20
+    ],
+    "offset": [
+     7,
+     7,
+     14
+    ],
+    "refusal": [
+     16,
+     16,
+     16
+    ],
+    "wrong_type": [
+     98,
+     110,
+     118
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 205,
+   "adapter": 217,
+   "p": 0.18,
+   "kinds": {
+    "boundary": [
+     12,
+     12,
+     21
+    ],
+    "invented": [
+     77,
+     81,
+     111
+    ],
+    "missed": [
+     16,
+     14,
+     20
+    ],
+    "offset": [
+     7,
+     6,
+     14
+    ],
+    "refusal": [
+     14,
+     14,
+     16
+    ],
+    "wrong_type": [
+     79,
+     90,
+     118
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 168,
+   "adapter": 174,
+   "p": 0.58,
+   "kinds": {
+    "boundary": [
+     9,
+     10,
+     21
+    ],
+    "invented": [
+     56,
+     49,
+     111
+    ],
+    "missed": [
+     15,
+     13,
+     20
+    ],
+    "offset": [
+     8,
+     10,
+     14
+    ],
+    "refusal": [
+     12,
+     16,
+     16
+    ],
+    "wrong_type": [
+     68,
+     76,
+     118
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 263,
+   "adapter": 263,
+   "p": 1.0,
+   "kinds": {
+    "boundary": [
+     17,
+     14,
+     21
+    ],
+    "invented": [
+     93,
+     99,
+     111
+    ],
+    "missed": [
+     19,
+     19,
+     20
+    ],
+    "offset": [
+     9,
+     6,
+     14
+    ],
+    "refusal": [
+     16,
+     16,
+     16
+    ],
+    "wrong_type": [
+     109,
+     109,
+     118
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "boundary": [
+     21,
+     21,
+     21
+    ],
+    "invented": [
+     111,
+     111,
+     111
+    ],
+    "missed": [
+     20,
+     20,
+     20
+    ],
+    "offset": [
+     14,
+     14,
+     14
+    ],
+    "refusal": [
+     16,
+     16,
+     16
+    ],
+    "wrong_type": [
+     118,
+     118,
+     118
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 287,
+   "adapter": 300,
+   "p": 0.00024,
+   "kinds": {
+    "boundary": [
+     21,
+     21,
+     21
+    ],
+    "invented": [
+     107,
+     111,
+     111
+    ],
+    "missed": [
+     20,
+     20,
+     20
+    ],
+    "offset": [
+     12,
+     14,
+     14
+    ],
+    "refusal": [
+     16,
+     16,
+     16
+    ],
+    "wrong_type": [
+     111,
+     118,
+     118
+    ]
+   }
+  }
+ },
+ "FARE_RULE_VERIFY": {
+  "test": {
+   "n": 300,
+   "foundation": 241,
+   "adapter": 269,
+   "p": 4.3e-06,
+   "kinds": {
+    "verdict_flip": [
+     23,
+     21,
+     28
+    ],
+    "wrong_figure": [
+     218,
+     248,
+     272
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 181,
+   "adapter": 183,
+   "p": 0.9,
+   "kinds": {
+    "verdict_flip": [
+     15,
+     17,
+     28
+    ],
+    "wrong_figure": [
+     166,
+     166,
+     272
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 131,
+   "adapter": 140,
+   "p": 0.28,
+   "kinds": {
+    "verdict_flip": [
+     11,
+     13,
+     28
+    ],
+    "wrong_figure": [
+     120,
+     127,
+     272
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 270,
+   "adapter": 282,
+   "p": 0.023,
+   "kinds": {
+    "verdict_flip": [
+     26,
+     25,
+     28
+    ],
+    "wrong_figure": [
+     244,
+     257,
+     272
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 299,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "verdict_flip": [
+     28,
+     28,
+     28
+    ],
+    "wrong_figure": [
+     271,
+     272,
+     272
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 218,
+   "adapter": 281,
+   "p": 8.7e-16,
+   "kinds": {
+    "verdict_flip": [
+     20,
+     26,
+     28
+    ],
+    "wrong_figure": [
+     198,
+     255,
+     272
+    ]
+   }
+  }
+ },
+ "RETURN_POLICY_VERIFY": {
+  "test": {
+   "n": 300,
+   "foundation": 211,
+   "adapter": 241,
+   "p": 3.6e-05,
+   "kinds": {
+    "fee_ignored": [
+     25,
+     33,
+     36
+    ],
+    "verdict_flip": [
+     135,
+     155,
+     202
+    ],
+    "wrong_amount": [
+     51,
+     53,
+     62
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 159,
+   "adapter": 169,
+   "p": 0.35,
+   "kinds": {
+    "fee_ignored": [
+     13,
+     31,
+     36
+    ],
+    "verdict_flip": [
+     102,
+     96,
+     202
+    ],
+    "wrong_amount": [
+     44,
+     42,
+     62
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 158,
+   "adapter": 161,
+   "p": 0.81,
+   "kinds": {
+    "fee_ignored": [
+     29,
+     32,
+     36
+    ],
+    "verdict_flip": [
+     97,
+     103,
+     202
+    ],
+    "wrong_amount": [
+     32,
+     26,
+     62
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 257,
+   "adapter": 237,
+   "p": 0.0055,
+   "kinds": {
+    "fee_ignored": [
+     29,
+     29,
+     36
+    ],
+    "verdict_flip": [
+     167,
+     155,
+     202
+    ],
+    "wrong_amount": [
+     61,
+     53,
+     62
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 290,
+   "adapter": 300,
+   "p": 0.002,
+   "kinds": {
+    "fee_ignored": [
+     36,
+     36,
+     36
+    ],
+    "verdict_flip": [
+     192,
+     202,
+     202
+    ],
+    "wrong_amount": [
+     62,
+     62,
+     62
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 209,
+   "adapter": 285,
+   "p": 1.3e-17,
+   "kinds": {
+    "fee_ignored": [
+     30,
+     36,
+     36
+    ],
+    "verdict_flip": [
+     130,
+     187,
+     202
+    ],
+    "wrong_amount": [
+     49,
+     62,
+     62
+    ]
+   }
+  }
+ },
+ "SEMANTIC_SIMILARITY": {
+  "test": {
+   "n": 300,
+   "foundation": 232,
+   "adapter": 270,
+   "p": 2.6e-07,
+   "kinds": {
+    "inconsistent": [
+     25,
+     27,
+     35
+    ],
+    "refusal": [
+     16,
+     25,
+     25
+    ],
+    "wrong_score": [
+     191,
+     218,
+     240
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 151,
+   "adapter": 144,
+   "p": 0.53,
+   "kinds": {
+    "inconsistent": [
+     18,
+     18,
+     35
+    ],
+    "refusal": [
+     17,
+     25,
+     25
+    ],
+    "wrong_score": [
+     116,
+     101,
+     240
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 162,
+   "adapter": 189,
+   "p": 0.0024,
+   "kinds": {
+    "inconsistent": [
+     19,
+     22,
+     35
+    ],
+    "refusal": [
+     15,
+     25,
+     25
+    ],
+    "wrong_score": [
+     128,
+     142,
+     240
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 275,
+   "adapter": 277,
+   "p": 0.84,
+   "kinds": {
+    "inconsistent": [
+     29,
+     27,
+     35
+    ],
+    "refusal": [
+     24,
+     25,
+     25
+    ],
+    "wrong_score": [
+     222,
+     225,
+     240
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 283,
+   "adapter": 296,
+   "p": 0.00098,
+   "kinds": {
+    "inconsistent": [
+     34,
+     35,
+     35
+    ],
+    "refusal": [
+     23,
+     23,
+     25
+    ],
+    "wrong_score": [
+     226,
+     238,
+     240
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 223,
+   "adapter": 284,
+   "p": 6.8e-16,
+   "kinds": {
+    "inconsistent": [
+     23,
+     34,
+     35
+    ],
+    "refusal": [
+     18,
+     22,
+     25
+    ],
+    "wrong_score": [
+     182,
+     228,
+     240
+    ]
+   }
+  }
+ },
+ "SENSOR_TELEMETRY_VERIFY": {
+  "test": {
+   "n": 300,
+   "foundation": 248,
+   "adapter": 283,
+   "p": 1e-08,
+   "kinds": {
+    "refusal": [
+     21,
+     22,
+     22
+    ],
+    "verdict_flip": [
+     165,
+     193,
+     210
+    ],
+    "wrong_reading": [
+     62,
+     68,
+     68
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 172,
+   "adapter": 242,
+   "p": 2.3e-11,
+   "kinds": {
+    "refusal": [
+     18,
+     21,
+     22
+    ],
+    "verdict_flip": [
+     127,
+     191,
+     210
+    ],
+    "wrong_reading": [
+     27,
+     30,
+     68
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 177,
+   "adapter": 192,
+   "p": 0.072,
+   "kinds": {
+    "refusal": [
+     18,
+     21,
+     22
+    ],
+    "verdict_flip": [
+     126,
+     144,
+     210
+    ],
+    "wrong_reading": [
+     33,
+     27,
+     68
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 281,
+   "adapter": 277,
+   "p": 0.29,
+   "kinds": {
+    "refusal": [
+     22,
+     22,
+     22
+    ],
+    "verdict_flip": [
+     192,
+     187,
+     210
+    ],
+    "wrong_reading": [
+     67,
+     68,
+     68
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 291,
+   "adapter": 258,
+   "p": 1e-07,
+   "kinds": {
+    "refusal": [
+     22,
+     19,
+     22
+    ],
+    "verdict_flip": [
+     204,
+     184,
+     210
+    ],
+    "wrong_reading": [
+     65,
+     55,
+     68
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 235,
+   "adapter": 300,
+   "p": 5.4e-20,
+   "kinds": {
+    "refusal": [
+     20,
+     22,
+     22
+    ],
+    "verdict_flip": [
+     160,
+     210,
+     210
+    ],
+    "wrong_reading": [
+     55,
+     68,
+     68
+    ]
+   }
+  }
+ },
+ "SHIP_RATE_ETA": {
+  "test": {
+   "n": 300,
+   "foundation": 162,
+   "adapter": 204,
+   "p": 7.7e-05,
+   "kinds": {
+    "refusal": [
+     14,
+     26,
+     26
+    ],
+    "wrong_date": [
+     34,
+     44,
+     68
+    ],
+    "wrong_option": [
+     77,
+     89,
+     134
+    ],
+    "wrong_price": [
+     37,
+     45,
+     72
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 146,
+   "adapter": 127,
+   "p": 0.12,
+   "kinds": {
+    "refusal": [
+     10,
+     23,
+     26
+    ],
+    "wrong_date": [
+     33,
+     29,
+     68
+    ],
+    "wrong_option": [
+     73,
+     46,
+     134
+    ],
+    "wrong_price": [
+     30,
+     29,
+     72
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 154,
+   "adapter": 165,
+   "p": 0.3,
+   "kinds": {
+    "refusal": [
+     13,
+     26,
+     26
+    ],
+    "wrong_date": [
+     39,
+     33,
+     68
+    ],
+    "wrong_option": [
+     66,
+     70,
+     134
+    ],
+    "wrong_price": [
+     36,
+     36,
+     72
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 268,
+   "adapter": 249,
+   "p": 0.0094,
+   "kinds": {
+    "refusal": [
+     26,
+     26,
+     26
+    ],
+    "wrong_date": [
+     64,
+     44,
+     68
+    ],
+    "wrong_option": [
+     115,
+     113,
+     134
+    ],
+    "wrong_price": [
+     63,
+     66,
+     72
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 294,
+   "adapter": 300,
+   "p": 0.031,
+   "kinds": {
+    "refusal": [
+     26,
+     26,
+     26
+    ],
+    "wrong_date": [
+     66,
+     68,
+     68
+    ],
+    "wrong_option": [
+     132,
+     134,
+     134
+    ],
+    "wrong_price": [
+     70,
+     72,
+     72
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 162,
+   "adapter": 227,
+   "p": 5.2e-08,
+   "kinds": {
+    "refusal": [
+     14,
+     18,
+     26
+    ],
+    "wrong_date": [
+     35,
+     50,
+     68
+    ],
+    "wrong_option": [
+     79,
+     99,
+     134
+    ],
+    "wrong_price": [
+     34,
+     60,
+     72
+    ]
+   }
+  }
+ },
+ "SLA_COMPLIANCE": {
+  "test": {
+   "n": 300,
+   "foundation": 227,
+   "adapter": 264,
+   "p": 2.5e-08,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "verdict_flip": [
+     158,
+     184,
+     210
+    ],
+    "wrong_metric": [
+     45,
+     56,
+     66
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 178,
+   "adapter": 216,
+   "p": 1.5e-05,
+   "kinds": {
+    "refusal": [
+     14,
+     24,
+     24
+    ],
+    "verdict_flip": [
+     128,
+     155,
+     210
+    ],
+    "wrong_metric": [
+     36,
+     37,
+     66
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 163,
+   "adapter": 191,
+   "p": 0.0005,
+   "kinds": {
+    "refusal": [
+     20,
+     23,
+     24
+    ],
+    "verdict_flip": [
+     101,
+     127,
+     210
+    ],
+    "wrong_metric": [
+     42,
+     41,
+     66
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 250,
+   "adapter": 284,
+   "p": 5.4e-09,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "verdict_flip": [
+     169,
+     197,
+     210
+    ],
+    "wrong_metric": [
+     57,
+     63,
+     66
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "verdict_flip": [
+     210,
+     210,
+     210
+    ],
+    "wrong_metric": [
+     66,
+     66,
+     66
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 244,
+   "adapter": 300,
+   "p": 2.8e-17,
+   "kinds": {
+    "refusal": [
+     23,
+     24,
+     24
+    ],
+    "verdict_flip": [
+     168,
+     210,
+     210
+    ],
+    "wrong_metric": [
+     53,
+     66,
+     66
+    ]
+   }
+  }
+ },
+ "TRAVEL_DISRUPTION": {
+  "test": {
+   "n": 300,
+   "foundation": 239,
+   "adapter": 279,
+   "p": 2.3e-08,
+   "kinds": {
+    "refusal": [
+     25,
+     32,
+     32
+    ],
+    "wrong_delay": [
+     10,
+     8,
+     24
+    ],
+    "wrong_secondary": [
+     58,
+     69,
+     69
+    ],
+    "wrong_status": [
+     146,
+     170,
+     175
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 142,
+   "adapter": 167,
+   "p": 0.0073,
+   "kinds": {
+    "refusal": [
+     13,
+     32,
+     32
+    ],
+    "wrong_delay": [
+     9,
+     10,
+     24
+    ],
+    "wrong_secondary": [
+     20,
+     30,
+     69
+    ],
+    "wrong_status": [
+     100,
+     95,
+     175
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 153,
+   "adapter": 160,
+   "p": 0.53,
+   "kinds": {
+    "refusal": [
+     14,
+     31,
+     32
+    ],
+    "wrong_delay": [
+     12,
+     10,
+     24
+    ],
+    "wrong_secondary": [
+     34,
+     36,
+     69
+    ],
+    "wrong_status": [
+     93,
+     83,
+     175
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 295,
+   "adapter": 294,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     32,
+     32,
+     32
+    ],
+    "wrong_delay": [
+     24,
+     22,
+     24
+    ],
+    "wrong_secondary": [
+     66,
+     69,
+     69
+    ],
+    "wrong_status": [
+     173,
+     171,
+     175
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     32,
+     32,
+     32
+    ],
+    "wrong_delay": [
+     24,
+     24,
+     24
+    ],
+    "wrong_secondary": [
+     69,
+     69,
+     69
+    ],
+    "wrong_status": [
+     175,
+     175,
+     175
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 246,
+   "adapter": 300,
+   "p": 1.1e-16,
+   "kinds": {
+    "refusal": [
+     27,
+     32,
+     32
+    ],
+    "wrong_delay": [
+     19,
+     24,
+     24
+    ],
+    "wrong_secondary": [
+     55,
+     69,
+     69
+    ],
+    "wrong_status": [
+     145,
+     175,
+     175
+    ]
+   }
+  }
+ },
+ "VULNERABILITY_TRIAGE": {
+  "test": {
+   "n": 300,
+   "foundation": 177,
+   "adapter": 227,
+   "p": 2e-06,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "wrong_cvss": [
+     38,
+     58,
+     60
+    ],
+    "wrong_exploited": [
+     8,
+     10,
+     37
+    ],
+    "wrong_order": [
+     107,
+     135,
+     179
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 140,
+   "adapter": 131,
+   "p": 0.44,
+   "kinds": {
+    "refusal": [
+     19,
+     24,
+     24
+    ],
+    "wrong_cvss": [
+     20,
+     19,
+     60
+    ],
+    "wrong_exploited": [
+     16,
+     29,
+     37
+    ],
+    "wrong_order": [
+     85,
+     59,
+     179
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 168,
+   "adapter": 176,
+   "p": 0.5,
+   "kinds": {
+    "refusal": [
+     22,
+     24,
+     24
+    ],
+    "wrong_cvss": [
+     33,
+     41,
+     60
+    ],
+    "wrong_exploited": [
+     9,
+     11,
+     37
+    ],
+    "wrong_order": [
+     104,
+     100,
+     179
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 296,
+   "adapter": 224,
+   "p": 5.2e-19,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "wrong_cvss": [
+     57,
+     57,
+     60
+    ],
+    "wrong_exploited": [
+     37,
+     8,
+     37
+    ],
+    "wrong_order": [
+     178,
+     135,
+     179
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     24,
+     24,
+     24
+    ],
+    "wrong_cvss": [
+     60,
+     60,
+     60
+    ],
+    "wrong_exploited": [
+     37,
+     37,
+     37
+    ],
+    "wrong_order": [
+     179,
+     179,
+     179
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 208,
+   "adapter": 270,
+   "p": 4.3e-10,
+   "kinds": {
+    "refusal": [
+     17,
+     22,
+     24
+    ],
+    "wrong_cvss": [
+     38,
+     57,
+     60
+    ],
+    "wrong_exploited": [
+     26,
+     33,
+     37
+    ],
+    "wrong_order": [
+     127,
+     158,
+     179
+    ]
+   }
+  }
+ },
+ "WEATHER_FORECAST_VERIFY": {
+  "test": {
+   "n": 300,
+   "foundation": 230,
+   "adapter": 266,
+   "p": 4.4e-08,
+   "kinds": {
+    "refusal": [
+     21,
+     26,
+     26
+    ],
+    "swap": [
+     41,
+     51,
+     56
+    ],
+    "verdict_flip": [
+     95,
+     108,
+     132
+    ],
+    "wrong_observation": [
+     73,
+     81,
+     86
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 179,
+   "adapter": 185,
+   "p": 0.5,
+   "kinds": {
+    "refusal": [
+     18,
+     24,
+     26
+    ],
+    "swap": [
+     38,
+     45,
+     56
+    ],
+    "verdict_flip": [
+     73,
+     74,
+     132
+    ],
+    "wrong_observation": [
+     50,
+     42,
+     86
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 173,
+   "adapter": 182,
+   "p": 0.24,
+   "kinds": {
+    "refusal": [
+     18,
+     24,
+     26
+    ],
+    "swap": [
+     39,
+     41,
+     56
+    ],
+    "verdict_flip": [
+     73,
+     73,
+     132
+    ],
+    "wrong_observation": [
+     43,
+     44,
+     86
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 273,
+   "adapter": 273,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     26,
+     26,
+     26
+    ],
+    "swap": [
+     53,
+     55,
+     56
+    ],
+    "verdict_flip": [
+     108,
+     108,
+     132
+    ],
+    "wrong_observation": [
+     86,
+     84,
+     86
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     26,
+     26,
+     26
+    ],
+    "swap": [
+     56,
+     56,
+     56
+    ],
+    "verdict_flip": [
+     132,
+     132,
+     132
+    ],
+    "wrong_observation": [
+     86,
+     86,
+     86
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 232,
+   "adapter": 293,
+   "p": 1.2e-13,
+   "kinds": {
+    "refusal": [
+     21,
+     25,
+     26
+    ],
+    "swap": [
+     43,
+     53,
+     56
+    ],
+    "verdict_flip": [
+     105,
+     131,
+     132
+    ],
+    "wrong_observation": [
+     63,
+     84,
+     86
+    ]
+   }
+  }
+ }
+}

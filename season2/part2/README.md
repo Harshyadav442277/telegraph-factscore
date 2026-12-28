@@ -6,6 +6,8 @@ plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-c
 
 No adapter here is active on the network at the time of writing. All results below are our own measurements.
 
+**For reviewers:** [EVIDENCE.md](EVIDENCE.md) has the stress tests, results by case type, the overlap check and the command that reruns them.
+
 ## Results: pairs ordered correctly
 
 | Intent | What it measures | Bare foundation | Adapter | Exact McNemar p |
