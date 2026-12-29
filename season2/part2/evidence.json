@@ -1299,6 +1299,176 @@
    }
   }
  },
+ "EVENT_OUTCOME_RESOLUTION": {
+  "test": {
+   "n": 300,
+   "foundation": 251,
+   "adapter": 272,
+   "p": 0.0001,
+   "kinds": {
+    "refusal": [
+     15,
+     17,
+     18
+    ],
+    "score_swap": [
+     60,
+     63,
+     63
+    ],
+    "verdict_flip": [
+     118,
+     128,
+     155
+    ],
+    "wrong_score": [
+     58,
+     64,
+     64
+    ]
+   }
+  },
+  "no_reference": {
+   "n": 300,
+   "foundation": 171,
+   "adapter": 188,
+   "p": 0.036,
+   "kinds": {
+    "refusal": [
+     10,
+     11,
+     18
+    ],
+    "score_swap": [
+     40,
+     42,
+     63
+    ],
+    "verdict_flip": [
+     101,
+     108,
+     155
+    ],
+    "wrong_score": [
+     20,
+     27,
+     64
+    ]
+   }
+  },
+  "wrong_reference": {
+   "n": 300,
+   "foundation": 186,
+   "adapter": 175,
+   "p": 0.2,
+   "kinds": {
+    "refusal": [
+     12,
+     16,
+     18
+    ],
+    "score_swap": [
+     44,
+     42,
+     63
+    ],
+    "verdict_flip": [
+     92,
+     87,
+     155
+    ],
+    "wrong_score": [
+     38,
+     30,
+     64
+    ]
+   }
+  },
+  "dressed_wrong": {
+   "n": 300,
+   "foundation": 270,
+   "adapter": 283,
+   "p": 0.0023,
+   "kinds": {
+    "refusal": [
+     18,
+     18,
+     18
+    ],
+    "score_swap": [
+     62,
+     63,
+     63
+    ],
+    "verdict_flip": [
+     131,
+     139,
+     155
+    ],
+    "wrong_score": [
+     59,
+     63,
+     64
+    ]
+   }
+  },
+  "echo": {
+   "n": 300,
+   "foundation": 300,
+   "adapter": 300,
+   "p": 1.0,
+   "kinds": {
+    "refusal": [
+     18,
+     18,
+     18
+    ],
+    "score_swap": [
+     63,
+     63,
+     63
+    ],
+    "verdict_flip": [
+     155,
+     155,
+     155
+    ],
+    "wrong_score": [
+     64,
+     64,
+     64
+    ]
+   }
+  },
+  "other_answer": {
+   "n": 300,
+   "foundation": 221,
+   "adapter": 282,
+   "p": 1.2e-16,
+   "kinds": {
+    "refusal": [
+     13,
+     15,
+     18
+    ],
+    "score_swap": [
+     50,
+     63,
+     63
+    ],
+    "verdict_flip": [
+     115,
+     146,
+     155
+    ],
+    "wrong_score": [
+     43,
+     58,
+     64
+    ]
+   }
+  }
+ },
  "FARE_RULE_VERIFY": {
   "test": {
    "n": 300,
@@ -1413,8 +1583,8 @@
   "test": {
    "n": 300,
    "foundation": 179,
-   "adapter": 201,
-   "p": 0.017,
+   "adapter": 200,
+   "p": 0.02,
    "kinds": {
     "availability": [
      63,
@@ -1423,17 +1593,17 @@
     ],
     "cancellation": [
      44,
-     52,
+     53,
      57
     ],
     "rate": [
      47,
-     52,
+     53,
      59
     ],
     "total": [
      25,
-     28,
+     25,
      49
     ]
    }
@@ -1441,27 +1611,27 @@
   "no_reference": {
    "n": 300,
    "foundation": 139,
-   "adapter": 146,
-   "p": 0.53,
+   "adapter": 143,
+   "p": 0.73,
    "kinds": {
     "availability": [
      58,
-     67,
+     64,
      135
     ],
     "cancellation": [
      28,
-     27,
+     29,
      57
     ],
     "rate": [
      30,
-     28,
+     24,
      59
     ],
     "total": [
      23,
-     24,
+     26,
      49
     ]
    }
@@ -1469,22 +1639,22 @@
   "wrong_reference": {
    "n": 300,
    "foundation": 134,
-   "adapter": 143,
-   "p": 0.33,
+   "adapter": 133,
+   "p": 1.0,
    "kinds": {
     "availability": [
      50,
-     59,
+     53,
      135
     ],
     "cancellation": [
      35,
-     28,
+     32,
      57
     ],
     "rate": [
      25,
-     34,
+     26,
      59
     ],
     "total": [
@@ -1497,27 +1667,27 @@
   "dressed_wrong": {
    "n": 300,
    "foundation": 218,
-   "adapter": 201,
-   "p": 0.019,
+   "adapter": 222,
+   "p": 0.66,
    "kinds": {
     "availability": [
      94,
-     74,
+     88,
      135
     ],
     "cancellation": [
      50,
-     51,
+     52,
      57
     ],
     "rate": [
      52,
-     53,
+     52,
      59
     ],
     "total": [
      22,
-     23,
+     30,
      49
     ]
    }
@@ -1525,22 +1695,22 @@
   "echo": {
    "n": 300,
    "foundation": 283,
-   "adapter": 281,
-   "p": 0.79,
+   "adapter": 274,
+   "p": 0.022,
    "kinds": {
     "availability": [
      130,
-     128,
+     127,
      135
     ],
     "cancellation": [
      56,
-     55,
+     54,
      57
     ],
     "rate": [
      53,
-     54,
+     49,
      59
     ],
     "total": [
@@ -1553,27 +1723,27 @@
   "other_answer": {
    "n": 300,
    "foundation": 223,
-   "adapter": 283,
-   "p": 2.1e-13,
+   "adapter": 280,
+   "p": 4.5e-13,
    "kinds": {
     "availability": [
      104,
-     128,
+     129,
      135
     ],
     "cancellation": [
      38,
-     55,
+     54,
      57
     ],
     "rate": [
      47,
-     54,
+     53,
      59
     ],
     "total": [
      34,
-     46,
+     44,
      49
     ]
    }
@@ -2483,27 +2653,27 @@
   "test": {
    "n": 300,
    "foundation": 192,
-   "adapter": 236,
-   "p": 0.00014,
+   "adapter": 228,
+   "p": 0.00096,
    "kinds": {
     "departure": [
      60,
-     76,
+     72,
      79
     ],
     "expiry": [
      29,
-     43,
+     37,
      51
     ],
     "seats": [
      25,
-     33,
+     30,
      33
     ],
     "verdict": [
      78,
-     84,
+     89,
      137
     ]
    }
@@ -2511,12 +2681,12 @@
   "no_reference": {
    "n": 300,
    "foundation": 179,
-   "adapter": 210,
-   "p": 0.00024,
+   "adapter": 213,
+   "p": 2.4e-05,
    "kinds": {
     "departure": [
      49,
-     75,
+     67,
      79
     ],
     "expiry": [
@@ -2526,12 +2696,12 @@
     ],
     "seats": [
      26,
-     32,
+     28,
      33
     ],
     "verdict": [
      74,
-     71,
+     86,
      137
     ]
    }
@@ -2539,27 +2709,27 @@
   "wrong_reference": {
    "n": 300,
    "foundation": 172,
-   "adapter": 194,
-   "p": 0.035,
+   "adapter": 171,
+   "p": 1.0,
    "kinds": {
     "departure": [
      51,
-     71,
+     54,
      79
     ],
     "expiry": [
      27,
-     22,
+     27,
      51
     ],
     "seats": [
      22,
-     27,
+     21,
      33
     ],
     "verdict": [
      72,
-     74,
+     69,
      137
     ]
    }
@@ -2567,27 +2737,27 @@
   "dressed_wrong": {
    "n": 300,
    "foundation": 255,
-   "adapter": 251,
-   "p": 0.73,
+   "adapter": 254,
+   "p": 1.0,
    "kinds": {
     "departure": [
      67,
-     78,
+     76,
      79
     ],
     "expiry": [
      42,
-     47,
+     48,
      51
     ],
     "seats": [
      32,
-     33,
+     30,
      33
     ],
     "verdict": [
      114,
-     93,
+     100,
      137
     ]
    }
@@ -2595,17 +2765,17 @@
   "echo": {
    "n": 300,
    "foundation": 283,
-   "adapter": 270,
-   "p": 0.0072,
+   "adapter": 252,
+   "p": 3.7e-08,
    "kinds": {
     "departure": [
      75,
-     72,
+     68,
      79
     ],
     "expiry": [
      50,
-     45,
+     44,
      51
     ],
     "seats": [
@@ -2615,7 +2785,7 @@
     ],
     "verdict": [
      129,
-     127,
+     114,
      137
     ]
    }
@@ -2623,27 +2793,27 @@
   "other_answer": {
    "n": 300,
    "foundation": 210,
-   "adapter": 277,
-   "p": 2.4e-14,
+   "adapter": 246,
+   "p": 0.00016,
    "kinds": {
     "departure": [
      51,
-     72,
+     65,
      79
     ],
     "expiry": [
      40,
-     47,
+     42,
      51
     ],
     "seats": [
      24,
-     31,
+     23,
      33
     ],
     "verdict": [
      95,
-     127,
+     116,
      137
     ]
    }

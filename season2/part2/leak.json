@@ -49,6 +49,16 @@
   "repeated_test_prompts": 26,
   "tied_answers": 0
  },
+ "EVENT_OUTCOME_RESOLUTION": {
+  "test": 300,
+  "train": 9687,
+  "same_prompt": 0,
+  "same_prompt_and_answer": 0,
+  "near_prompt": 0,
+  "duplicate_test_pairs": 0,
+  "repeated_test_prompts": 0,
+  "tied_answers": 0
+ },
  "FARE_RULE_VERIFY": {
   "test": 300,
   "train": 7580,
@@ -61,7 +71,7 @@
  },
  "HOTEL_AVAILABILITY": {
   "test": 300,
-  "train": 4797,
+  "train": 9706,
   "same_prompt": 0,
   "same_prompt_and_answer": 0,
   "near_prompt": 0,
@@ -131,7 +141,7 @@
  },
  "TRAVEL_TRANSIT_LOCK": {
   "test": 300,
-  "train": 4797,
+  "train": 9713,
   "same_prompt": 0,
   "same_prompt_and_answer": 0,
   "near_prompt": 0,

@@ -53,6 +53,6 @@ out += table(["Intent", "training rows", "same question", "same question and ans
 out += ["", "## What this does not show", "",
         "- The test pairs are ours. On pairs the network sent our server for other intents, the gains over the foundation mostly did not appear.",
         "- For the rule-computed intents, one author wrote both the training and the test builder.",
-        "- The adapters share one core.", "- The two booking adapters are each right on 11 of the first 15 test pairs, the public check's minimum.", ""]
+        "- The adapters share one core.", ""]
 Path(sys.argv[3]).write_text("\n".join(out), encoding="utf-8")
 print(len(res), "intents,", len(worse), "weak spots")
