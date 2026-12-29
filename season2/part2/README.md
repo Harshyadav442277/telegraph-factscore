@@ -1,4 +1,4 @@
-# Season II Part 2: sixteen evaluator adapters
+# Season II Part 2: seventeen evaluator adapters
 
 Built 26 to 28 December 2026. Each adapter scores one answer against the question and a reference, so that a right answer ranks above a
 plausible wrong one. It is a LoRA delta (rank 8, query and value) plus the two-class head on the network foundation
@@ -91,20 +91,25 @@ Limits of these five: `CODE_GENERATION` is near chance on real bugs (QuixBugs 31
 trained on SemEval STS 2012-2016. Code training rows come from MBPP (CC BY 4.0), tests from HumanEval and QuixBugs (MIT); CVE rows come from the
 CVE List V5 and CISA KEV.
 
-## Two booking adapters (added 28 December)
+## Network-style adapters (29 December)
 
-Built and tested by the rule in this folder's history, written before training: own test significantly above the foundation, at least 74 of 90 pairs
-the network sent our server for other intents, at least 254 of 300 unrelated questions.
+The network's first public checks showed the shared core above doing harm: on six families the bare foundation ranked the public pairs as well as
+or better than our adapters. These three start from the bare foundation instead. `build/netstyle.py` invents training rows in the styles the
+network uses (a terse reference, one wrong field in a structured answer, Chinese and French). It was written after reading the public pairs the
+node sent us, and no network pair was trained on, so those pairs are not an independent test of it.
 
-| Intent | What it measures | Bare foundation | Adapter | Exact McNemar p | Network pairs, of 90 | Keccak-256 |
-|---|---|---:|---:|---:|---:|---|
-| `TRAVEL_TRANSIT_LOCK` | Whether a fare hold or booking guarantee still stands, its expiry and seats | 193/300 | **238/300** | 8e-05 | 77 | `0xcb401c762d618393c0ce2b9b78a7407b4deac26827f837d456d6bc56e85e17f5` |
-| `HOTEL_AVAILABILITY` | Whether a room is free, its rate, total and cancellation terms | 180/300 | **200/300** | 0.031 | 75 | `0xe0eeffd770b10e1c21db398c6e364baeedf0fdb158598bf4a787a8fcc5b52d9f` |
+Rule, written before training: at least 3 more of the 180 public pairs right than the foundation, and significantly more of the family's own test.
 
-(The bare foundation orders 74 of the 90.) Limits: `HOTEL_AVAILABILITY` passes narrowly and is right on only two pairs in three.
-`TRAVEL_TRANSIT_LOCK` is right on 85 of 137 verdict pairs. About one test reference in five is deliberately useless. The hotels, bookings and
-records are invented by `build/booking.py`, which wrote both training and test; unrelated training rows come from VitaminC (CC BY-SA 3.0),
-HaluEval (Apache-2.0) and the shared core's rows.
+| Intent | Own test (of 300): foundation → adapter | p | 180 network pairs | 300 unrelated | Keccak-256 |
+|---|---:|---:|---:|---:|---|
+| `EVENT_OUTCOME_RESOLUTION` | 251 → **271** | 2e-04 | 142 → 148 | 261 → 271 | `0xa2b64582281f4f49b751bfcb1c3bbe28c674ca4bf16c3add1ad41fa3f1c592bd` |
+| `TRAVEL_TRANSIT_LOCK` | 193 → **230** | 7e-04 | 142 → 149 | 261 → 269 | `0x6d2ff164e8253f452aa42a54abe9bb042bb781c551a3d1c0cffec1176551a418` |
+| `HOTEL_AVAILABILITY` | 180 → **200** | 0.03 | 142 → 150 | 261 → 270 | `0x9f16af7b15147f4a0b4d669ca2132d437a5e09aff826d254feca45b38cf40477` |
+
+The hotel and transit-lock packages replace the 28 December ones of the same names. Network pairs are pairs the node sent our server for other
+intents; differences this small are not conclusive. The hotels, bookings, results and records in the training rows are invented or come from
+`build/event.py` and `build/booking.py`; unrelated rows are from VitaminC (CC BY-SA 3.0), HaluEval (Apache-2.0) and the core's rows. The event test
+rows are US county presidential results (tonmcg, MIT).
 
 ## Sources and disclosure
 
@@ -112,5 +117,5 @@ HaluEval (Apache-2.0) and the shared core's rows.
   vega-datasets, Seattle for training, New York for the test. Credit scores: US federal regulations (public domain), hand-written
   facts and computed cases, plus unrelated rows from VitaminC (CC BY-SA 3.0) and HaluEval (Apache-2.0). The other six are computed from records our builders invent; the
   merchants, carriers, orders and devices in them are not real. The sensor adapter also saw 300 SQuAD 2.0 questions (CC BY-SA 4.0).
-- The same wallet runs the miner LiveCert. Of the sixteen intents here it serves one, VULNERABILITY_TRIAGE, so that adapter would judge our own miner. No training row contains a miner's answer, name, wallet or
+- The same wallet runs the miner LiveCert. Of the seventeen intents here it serves two, VULNERABILITY_TRIAGE and EVENT_OUTCOME_RESOLUTION, so those adapters would judge our own miner. No training row contains a miner's answer, name, wallet or
   field layout, and none comes from the evaluation pool.
